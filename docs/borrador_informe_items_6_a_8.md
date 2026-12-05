@@ -7,21 +7,21 @@
 
 ## 6. Evaluación del problema (7 %)
 
-### 6.1 Contraste con el criterio de éxito *(Cuaderno 4, celda 8)*
+### 6.1 Contraste con el criterio de éxito *(Cuaderno 5, celda 3; Cuaderno 4, celda 8)*
 
-| Criterio de éxito definido en 1.5 | Valor obtenido (prueba reservada `X_test`) | ¿Se cumple? (Sí / No / Parcialmente) |
-|---|---:|---|
-| Recall de la clase positiva (`Revenue = 1`) ≥ 0,70 | `[COMPLETAR]` | `[COMPLETAR: Sí / No]` |
-| F1-score de la clase positiva (`Revenue = 1`) ≥ 0,60 | `[COMPLETAR]` | `[COMPLETAR: Sí / No]` |
-| **Criterio combinado global (1.5)** | `Recall = [COMPLETAR] / F1 = [COMPLETAR]` | `[COMPLETAR: Sí / Parcialmente / No]` |
+| Criterio de éxito definido en 1.5 | Valor obtenido (prueba reservada `X_test`) | Diferencia vs. umbral | ¿Se cumple? (Sí / No / Parcialmente) |
+|---|---:|---:|---|
+| Recall de la clase positiva (`Revenue = 1`) ≥ 0,70 | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR: Sí / No]` |
+| F1-score de la clase positiva (`Revenue = 1`) ≥ 0,60 | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR: Sí / No]` |
+| **Criterio combinado global (1.5)** | `Recall = [COMPLETAR] / F1 = [COMPLETAR]` | — | `[COMPLETAR: Sí / Parcialmente / No]` |
 
-### 6.2 Evaluación en tres dimensiones *(Cuaderno 4, celdas 4, 6 y 8; Cuaderno 1, celdas 9–10)*
-- **Desempeño:** Sobre el conjunto de prueba reservado (`X_test`, `SEMILLA_GRUPO = 10`), el modelo elegido captura `[COMPLETAR %]` % de las sesiones que terminan en compra (`VP = [COMPLETAR]`, `FN = [COMPLETAR]`) con una precisión positiva de `[COMPLETAR %]` % (`FP = [COMPLETAR]`). Esto representa una mejora sustantiva frente a campañas masivas sin segmentación (donde solo el 15,47 % de las sesiones compra) y frente a la línea base de árbol simple, permitiendo concentrar el gasto promocional en un subconjunto mucho más rentable de sesiones.
-- **Interpretación (variables que explican el resultado):** Según la importancia por permutación sobre `X_test` (*Cuaderno 4, celda 8*), las señales determinantes de intención de compra son: (1) **`PageValues`** (principal predictor: las sesiones con `PageValues > 0` convierten al 56,34 % vs. 3,85 % cuando es cero, *Cuaderno 1, celda 7*); (2) **tasas de abandono (`ExitRates` / `BounceRates`) y `Engagement_Ratio`** (menor tasa de salida refleja mayor compromiso con el flujo de compra); y (3) **estacionalidad y profundidad de navegación (`Month` —especialmente noviembre con 25,35 % de conversión—, `ProductRelated`, `Total_Pages` y `Avg_Time_Per_Product_Page`)**.
-- **Limitaciones (3 limitaciones principales y su efecto):**
-  1. **Alta dependencia de `PageValues`:** Como evidenció la prueba de sensibilidad en *Cuaderno 3, celda 8*, excluir `PageValues` reduce notablemente el F1-score. En producción, páginas recién publicadas o productos sin historial en Google Analytics carecerán de un `PageValues` informativo, degradando la predicción en lanzamientos nuevos.
-  2. **Cobertura temporal incompleta (sin enero ni abril) y antigüedad (~2018):** El modelo no ha observado el comportamiento estacional de enero ni abril y fue entrenado con tráfico de 2018, por lo que cambios recientes en navegación móvil o medios de pago pueden generar deriva (*data drift*) y reducir la precisión real.
-  3. **Ausencia de valor monetario del carrito y códigos de canal anonimizados:** El modelo clasifica probabilidad de compra sin conocer el ticket promedio ni el margen del producto, ni identificar explícitamente los canales en `TrafficType` o regiones en `Region`; esto impide calcular directamente el retorno económico neto de cada falso positivo o falso negativo.
+### 6.2 Evaluación en tres dimensiones *(Cuaderno 5, celdas 3–6; Cuaderno 4, celda 8)*
+- **1. Desempeño operativo y perfiles de error *(Cuaderno 5, celdas 3–4)*:** Sobre el conjunto de prueba reservado (`X_test`, `SEMILLA_GRUPO = 10`), el modelo elegido alerta solo al **`[COMPLETAR %]` %** del tráfico logrando una precisión positiva de **`[COMPLETAR %]` %** —un factor de concentración (*Lift*) de **`[COMPLETAR]x`** frente a contactar sesiones al azar (15,47 %)— y supera a la línea base de árbol simple en equilibrio Recall/F1. El análisis de los 4 cuadrantes de la matriz de confusión (*Cuaderno 5, celda 4*) muestra que los **Falsos Positivos (FP)** presentan perfiles con alta interacción (`PageValues > 0` en `[COMPLETAR %]` % de los FP), es decir, usuarios con interés genuino que abandonaron antes de pagar, mientras los **Falsos Negativos (FN)** se concentran en sesiones sin historial previo (`PageValues = 0` en `[COMPLETAR %]` % de los FN).
+- **2. Interpretación: variables y perfiles que sustentan el resultado *(Cuaderno 5, celda 5; Cuaderno 4, celda 8)*:** La importancia por permutación sobre `X_test` confirma que la predicción se sustenta principalmente en: (a) **`PageValues`** (las sesiones con `PageValues > 0` convierten al 56,34 % vs. 3,85 % cuando es cero, *Cuaderno 1, celda 7*); (b) **retención de navegación (`ExitRates`, `BounceRates` y `Engagement_Ratio`)**; y (c) **estacionalidad y profundidad de visita (`Month` —especialmente noviembre con 25,35 %—, `ProductRelated`, `Total_Pages` y `Avg_Time_Per_Product_Page`)**. Además, la calibración por tramos de probabilidad (*Cuaderno 5, celda 5; `fig11_perfiles_y_tramos_probabilidad.png`*) verifica que la conversión real aumenta monotónicamente desde el tramo *Bajo* (`< 0,30`) hasta *Muy Alto* (`≥ 0,85`), validando el uso de las probabilidades para segmentar incentivos.
+- **3. Limitaciones y su efecto cuantificado en los resultados *(Cuaderno 5, celda 6; `fig12_limitaciones_desempeno_segmentos.png`)*:**
+  1. **Fuerte dependencia de `PageValues` (arranque en frío):** En *Cuaderno 5, celda 6* se cuantifica que en sesiones con `PageValues = 0` el Recall cae a `[COMPLETAR]` y el F1 a `[COMPLETAR]` (frente a `[COMPLETAR]` / `[COMPLETAR]` cuando `PageValues > 0`), en línea con la prueba de sensibilidad de *Cuaderno 3, celda 8*. *Efecto:* páginas nuevas o lanzamientos sin historial en Google Analytics perderán capacidad predictiva.
+  2. **Variabilidad estacional, ausencia de enero y abril y antigüedad (~2018):** El desempeño fluctúa entre meses (*Cuaderno 5, celda 6*) —siendo especialmente inestable en meses de bajo volumen como febrero— y carece por completo de datos de enero (`Jan`) y abril (`Apr`). *Efecto:* no puede garantizarse desempeño estable en esos meses ni ante cambios actuales de tráfico móvil sin recalibrar con datos recientes.
+  3. **Ausencia de valor monetario/margen, códigos anonimizados y brechas por visitante:** Sin monto de carrito ni margen no se puede ponderar el costo real de cada FP/FN, y los IDs anónimos (`TrafficType`, `Region`, `Browser`, `OperatingSystems`) impiden traducir reglas por canal específico; además, *Cuaderno 5, celda 6* verifica diferencias de precisión/recall entre `Returning_Visitor`, `New_Visitor` y `Other`.
 
 ---
 

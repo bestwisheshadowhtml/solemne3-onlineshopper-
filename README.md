@@ -11,7 +11,8 @@ Proyecto grupal (**Grupo 10**, semilla oficial `SEMILLA_GRUPO = 10`) para la asi
 | **3. Preparación de los datos (`3.1–3.6`)** | ✅ Completo (`SEMILLA_GRUPO = 10`) | `notebooks/02_preparacion_datos.ipynb` |
 | **4. Modelado (`4.1–4.6`)** | ✅ Completo (`SEMILLA_GRUPO = 10`) | `notebooks/03_modelado.ipynb`, `docs/borrador_informe_item_4.md`, `docs/anexos_crisp_dm.md` |
 | **5. Evaluación técnica (`5.1–5.3`)** | ✅ Completo (`SEMILLA_GRUPO = 10`) | `notebooks/04_evaluacion_tecnica.ipynb`, `docs/borrador_informe_item_5.md` |
-| **6–8. Evaluación problema, Aplicación y Revisión IA (`6.1–8.3`)** | ✅ Completo (`SEMILLA_GRUPO = 10`) | `docs/borrador_informe_items_6_a_8.md`, `docs/anexos_crisp_dm.md` |
+| **6. Evaluación del problema (`6.1–6.2`)** | ✅ Completo (`SEMILLA_GRUPO = 10`) | `notebooks/05_evaluacion_problema.ipynb`, `docs/borrador_informe_items_6_a_8.md` |
+| **7–8. Propuesta de aplicación y Revisión IA (`7.1–8.3`)** | ✅ Completo (`SEMILLA_GRUPO = 10`) | `docs/borrador_informe_items_6_a_8.md`, `docs/anexos_crisp_dm.md` |
 | **9. Dashboard Interactivo y Despliegue (`9.1–9.6`)** | Próximo paso | `app/app.py` *(Streamlit + Plotly en Streamlit Community Cloud)* |
 
 ---
@@ -32,7 +33,8 @@ solemne3-onlineshopper-/
 │   ├── 01_comprension_datos.ipynb         # Cuaderno 1: EDA, calidad, gráficos y muestra 80%
 │   ├── 02_preparacion_datos.ipynb         # Cuaderno 2: limpieza, PCA, 3 variables IA y Pipeline
 │   ├── 03_modelado.ipynb                  # Cuaderno 3: línea base, alternativos (GridSearch) y fuga 4.6
-│   └── 04_evaluacion_tecnica.ipynb        # Cuaderno 4: prueba reservada, matriz confusión, ROC/PR y ganador
+│   ├── 04_evaluacion_tecnica.ipynb        # Cuaderno 4: prueba reservada, matriz confusión, ROC/PR y ganador
+│   └── 05_evaluacion_problema.ipynb       # Cuaderno 5: contraste 1.5, perfiles VP/FP/FN, tramos prob. y límites 6.2
 └── docs/
     ├── borrador_informe_items_1_a_3.md    # Texto estructurado para el informe (Ítems 1–3)
     ├── borrador_informe_item_4.md         # Texto estructurado para el informe (Ítem 4)
@@ -59,6 +61,7 @@ solemne3-onlineshopper-/
 - **Cuaderno 2 (Ítem 3 — Preparación de datos):** https://colab.research.google.com/github/bestwisheshadowhtml/solemne3-onlineshopper-/blob/main/notebooks/02_preparacion_datos.ipynb
 - **Cuaderno 3 (Ítem 4 — Modelado y Fuga 4.6):** https://colab.research.google.com/github/bestwisheshadowhtml/solemne3-onlineshopper-/blob/main/notebooks/03_modelado.ipynb
 - **Cuaderno 4 (Ítem 5 — Evaluación técnica):** https://colab.research.google.com/github/bestwisheshadowhtml/solemne3-onlineshopper-/blob/main/notebooks/04_evaluacion_tecnica.ipynb
+- **Cuaderno 5 (Ítem 6 — Evaluación del problema, perfiles y límites):** https://colab.research.google.com/github/bestwisheshadowhtml/solemne3-onlineshopper-/blob/main/notebooks/05_evaluacion_problema.ipynb
 
 Cada cuaderno descarga el dataset oficial de UCI y reconstruye las particiones exactas con `SEMILLA_GRUPO = 10` automáticamente si se ejecuta de forma independiente en Colab.
 
