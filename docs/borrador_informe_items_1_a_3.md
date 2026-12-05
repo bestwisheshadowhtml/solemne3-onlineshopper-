@@ -13,7 +13,7 @@
 - **Asignatura:** Introducción a la Ciencia de Datos — Solemne III (Semana 17)
 - **Título:** Predicción de Intención de Compra en Comercio Electrónico mediante Dashboard Interactivo
 - **Integrantes:** `[Completar nombres y apellidos del grupo]`
-- **Número de grupo / Semilla aleatoria:** `[Actualizar cuando sea asignado; actualmente SEMILLA_GRUPO = 1]`
+- **Número de grupo / Semilla aleatoria:** Grupo 10 (`SEMILLA_GRUPO = 10`)
 - **Conjunto de datos:** Online Shoppers Purchasing Intention Dataset (UCI Repository #468)
 - **Enlace a la aplicación web desplegada:** `[Agregar URL pública de Streamlit Community Cloud en Fase 9]`
 - **Repositorio del proyecto (código, cuadernos y README):** `[Agregar URL pública de GitHub]`
@@ -37,7 +37,7 @@ El proyecto se inserta en una organización de **comercio electrónico minorista
 
 ### 1.5 Criterio de éxito (definido antes de experimentar)
 - **Métrica y umbral numérico:** **Recall de la clase positiva (`Revenue = True`) ≥ 0,70**, acompañado de un **F1-score de la clase positiva ≥ 0,60**.
-- **Justificación del umbral:** Dado el desbalanceo natural del comercio electrónico (15,47 % de sesiones con compra), no detectar a un potencial comprador (falso negativo) implica perder una venta directa de mayor valor económico que el costo marginal de mostrar un incentivo o mensaje comercial a un visitante que no compra (falso positivo). Exigir simultáneamente un F1-score ≥ 0,60 evita alcanzar un recall alto a costa de generar falsas alarmas masivas que deterioren el margen de campaña.
+- **Justificación del umbral:** En comercio electrónico la conversión suele ser minoritaria y el costo de los errores es asimétrico: no detectar a un potencial comprador (falso negativo) implica perder una venta directa de mayor valor económico que el costo marginal de mostrar un incentivo o mensaje comercial a un visitante que no compra (falso positivo). Exigir simultáneamente un F1-score ≥ 0,60 evita alcanzar un recall alto a costa de generar falsas alarmas masivas que deterioren el margen de campaña.
 
 ---
 
@@ -109,7 +109,7 @@ Las 3 preguntas de la fase *Data Understanding* de la guía CRISP-DM 1.0 y sus r
 4. **Alta concentración de ceros e inconsistencias de medición:** El 77,9 % de las sesiones tiene `PageValues = 0` y 717 sesiones registran páginas de producto vistas con duración cero, lo cual puede introducir ruido en modelos lineales si no se aplican transformaciones adecuadas.
 
 ### 2.7 Muestra de trabajo estratificada del 80 % *(Cuaderno 1, celda 12)*
-Se generó la muestra de trabajo del **80 %** estratificada según la variable objetivo **`Revenue`** con semilla igual al número de grupo (`SEMILLA_GRUPO = 1`, actualizable al número oficial). Se eligió `Revenue` como variable de estratificación para preservar con exactitud la proporción de la clase minoritaria (15,47 %), evitando distorsiones por azar en el desbalanceo. El tamaño resultante es de **9.864 registros**:
+Se generó la muestra de trabajo del **80 %** estratificada según la variable objetivo **`Revenue`** con semilla igual al número de grupo (**`SEMILLA_GRUPO = 10`**). Se eligió `Revenue` como variable de estratificación para preservar con exactitud la proporción de la clase minoritaria (15,47 %), evitando distorsiones por azar en el desbalanceo. El tamaño resultante es de **9.864 registros**:
 
 | Clase (`Revenue`) | Conjunto completo (n) | Conjunto completo (%) | Muestra estratificada 80 % (n) | Muestra estratificada 80 % (%) |
 |---|---:|---:|---:|---:|

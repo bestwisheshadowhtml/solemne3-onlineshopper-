@@ -11,7 +11,7 @@ from pathlib import Path
 # =============================================================================
 # PARÁMETRO OBLIGATORIO DE LA RÚBRICA: SEMILLA = NÚMERO DE GRUPO
 # =============================================================================
-SEMILLA_GRUPO: int = 1  # <-- Actualizar con el número de grupo oficial
+SEMILLA_GRUPO: int = 10  # Número oficial del grupo (Grupo 10)
 
 # Proporción de muestra de trabajo exigida por la rúbrica (requisito 2.7)
 PROPORCION_MUESTRA: float = 0.80

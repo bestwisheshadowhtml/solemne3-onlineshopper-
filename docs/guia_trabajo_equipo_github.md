@@ -57,9 +57,9 @@ Esta guía resume la forma más simple y segura para que **todos los integrantes
 1. **Nunca subir archivos temporales** (`.venv/`, `__pycache__/`, `.ipynb_checkpoints/` — ya están bloqueados en `.gitignore`).
 2. **Una rama por persona o tarea** (ej.: `feat/modelado-fase4`, `feat/dashboard-streamlit`, `docs/revision-items-1-3`).
 3. **Antes de empezar a trabajar**, siempre traer los últimos cambios (`git pull origin main`).
-4. **Cuando el docente entregue el número de grupo oficial:**
-   - Cambiar `SEMILLA_GRUPO = 1` por el **número oficial de grupo** en `config.py`, `notebooks/01_comprension_datos.ipynb` (celda 2) y `notebooks/02_preparacion_datos.ipynb` (celda 2).
-   - Re-ejecutar **todos los cuadernos de principio a fin** y actualizar los valores en `docs/borrador_informe_items_1_a_3.md`.
+4. **Semilla oficial del grupo (`SEMILLA_GRUPO = 10`):**
+   - Ya quedó fijada `SEMILLA_GRUPO = 10` en `config.py` y en todos los cuadernos (`01`, `02`, `03` y `04`).
+   - Recuerden **re-ejecutar los cuadernos 1, 2 y 3 en Colab** tras este cambio de semilla (de `1` a `10`) y guardarlos en GitHub para que las salidas visibles correspondan 100 % al Grupo 10.
 
 ---
 

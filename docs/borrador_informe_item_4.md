@@ -1,7 +1,7 @@
 # Borrador del Informe — Sección 4: Modelado (15 %)
 
 > **Extensión estimada en Word (Calibri 11, interlineado sencillo):** ~0,7 a 0,8 páginas.  
-> **Nota:** Todas las cifras marcadas `[COMPLETAR TRAS EJECUTAR CUADERNO 3]` corresponden a salidas directas de `notebooks/03_modelado.ipynb` al correrlo en Google Colab con la semilla del grupo (`SEMILLA_GRUPO`).
+> **Nota:** Todas las cifras marcadas `[COMPLETAR TRAS EJECUTAR CUADERNO 3]` corresponden a salidas directas de `notebooks/03_modelado.ipynb` al correrlo en Google Colab con la semilla oficial del grupo (**`SEMILLA_GRUPO = 10`**).
 
 ---
 
@@ -18,10 +18,10 @@ Las 3 preguntas de la fase *Modeling* de la guía CRISP-DM 1.0 (indicando tarea 
   3. **Métricas complementarias:** Precisión (clase 1), **ROC-AUC** y **PR-AUC** (*Average Precision*), siendo esta última particularmente informativa para clases minoritarias.
 
 ### 4.3 Esquema de validación *(Cuaderno 3, celdas 2–3)*
-Se empleó una **partición estratificada entrenamiento/prueba 70/30** sobre la muestra limpia del 80 %, fijando la semilla aleatoria igual al número de grupo (`SEMILLA_GRUPO = 1`, actualizable al número oficial). Para seleccionar hiperparámetros y comparar configuraciones se aplicó **Validación Cruzada Estratificada con `k = 5` folds (`StratifiedKFold`, misma semilla fija) exclusivamente sobre el conjunto de entrenamiento (70 %)**. El conjunto de prueba (30 %) permanece **completamente reservado** durante todo el modelado y no se utiliza para escalar, codificar ni ajustar hiperparámetros, garantizando una evaluación honesta en la Fase 5.
+Se empleó una **partición estratificada entrenamiento/prueba 70/30** sobre la muestra limpia del 80 %, fijando la semilla aleatoria igual al número de grupo (**`SEMILLA_GRUPO = 10`**). Para seleccionar hiperparámetros y comparar configuraciones se aplicó **Validación Cruzada Estratificada con `k = 5` folds (`StratifiedKFold`, semilla `10`) exclusivamente sobre el conjunto de entrenamiento (70 %)**. El conjunto de prueba (30 %) permanece **completamente reservado** durante todo el modelado y no se utiliza para escalar, codificar ni ajustar hiperparámetros, garantizando una evaluación honesta en la Fase 5.
 
 ### 4.4 Modelo de línea base *(Cuaderno 3, celda 4)*
-Como piso de referencia trivial se verificó un `DummyClassifier(strategy="most_frequent")`, el cual predice siempre la clase mayoritaria (`Recall = 0,00`, `F1 = 0,00`), confirmando la necesidad de un modelo real. Como **línea base declarada** se construyó un **Árbol de Decisión simple de poca profundidad (`DecisionTreeClassifier`, `max_depth=3`, `class_weight="balanced"`, `random_state=SEMILLA_GRUPO`)** encapsulado dentro del `Pipeline` de preprocesamiento. En validación cruzada (`k = 5`, entrenamiento) obtuvo **Recall = `[COMPLETAR]`** y **F1-score = `[COMPLETAR]`**.
+Como piso de referencia trivial se verificó un `DummyClassifier(strategy="most_frequent")`, el cual predice siempre la clase mayoritaria (`Recall = 0,00`, `F1 = 0,00`), confirmando la necesidad de un modelo real. Como **línea base declarada** se construyó un **Árbol de Decisión simple de poca profundidad (`DecisionTreeClassifier`, `max_depth=3`, `class_weight="balanced"`, `random_state=10`)** encapsulado dentro del `Pipeline` de preprocesamiento. En validación cruzada (`k = 5`, entrenamiento) obtuvo **Recall = `[COMPLETAR]`** y **F1-score = `[COMPLETAR]`**.
 
 ### 4.5 Modelos alternativos e hiperparámetros *(Cuaderno 3, celdas 5–7)*
 Para superar la línea base se entrenaron **dos modelos alternativos** usando exactamente las mismas **20 variables predictoras** (10 numéricas originales + 3 variables IA + `Weekend` + 6 categóricas en One-Hot Encoding) mediante `GridSearchCV` (`k = 5` en `X_train`, optimizando `f1`):
