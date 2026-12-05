@@ -1,7 +1,7 @@
 # Borrador del Informe — Secciones 6, 7 y 8 (20 %)
 
 > **Extensión estimada en Word (Calibri 11, interlineado sencillo):** ~1,1 páginas (con lo cual las Secciones 1 a 8 completas encajan holgadamente dentro del **límite estricto de 5 páginas** sin contar portada ni anexos).  
-> **Nota:** Reemplazar únicamente los valores `[COMPLETAR]` con las cifras exactas obtenidas al ejecutar `notebooks/04_evaluacion_tecnica.ipynb` con `SEMILLA_GRUPO = 10`.
+> **Nota:** Reemplazar únicamente los valores `[COMPLETAR]` con las cifras exactas obtenidas al ejecutar `notebooks/04_evaluacion_tecnica.ipynb`, `05_evaluacion_problema.ipynb` y `06_propuesta_aplicacion.ipynb` con `SEMILLA_GRUPO = 10`.
 
 ---
 
@@ -27,14 +27,24 @@
 
 ## 7. Propuesta de aplicación (7 %)
 
-### 7.1 Hallazgo principal sustentado con evidencia localizada
-1. **Hallazgo de comportamiento (*Cuaderno 1, celdas 7, 9 y 10*):** Aunque solo el **15,47 %** de las sesiones concretan compra (`1.908 / 12.330`), las sesiones que visitan páginas con valor histórico positivo (`PageValues > 0`, 22,14 % del tráfico) alcanzan una **tasa de conversión de 56,34 %** —más de 14 veces superior al **3,85 %** de las sesiones con `PageValues = 0`— concentrando el **80,6 % de todas las compras**. Asimismo, noviembre (`25,35 %`) y visitantes nuevos (`24,91 %`) superan ampliamente el promedio global.
-2. **Hallazgo predictivo (*Cuaderno 4, celdas 4, 6 y 8*):** El modelo elegido generaliza sobre el conjunto de prueba reservado (`X_test`) con `Recall = [COMPLETAR]`, `F1 = [COMPLETAR]` y `PR-AUC = [COMPLETAR]`, identificando de forma confiable sesiones con alta intención de compra mediante señales disponibles durante la navegación.
+### 7.1 Hallazgos principales sustentados con evidencia localizada *(Cuaderno 6, celda 3)*
 
-### 7.2 Decisión informada, responsable y validación previa requerida
-- **Decisión que informa el modelo:** Priorizar la asignación de **incentivos focalizados de conversión** (cupones de envío gratis, descuentos moderados o activación de chat comercial) y presupuesto de *retargeting* hacia sesiones que el modelo clasifique con **alta intención de compra**, regulando el umbral de probabilidad desde el dashboard (`9.6`) para concentrar incentivos en compradores indecisos (evitando subsidiar a sesiones con probabilidad extrema > 90 % que comprarían igualmente sin descuento, y evitando gastar en sesiones de rebote).
-- **Responsable de la decisión:** **Jefe de Marketing Digital y Conversión (*E-commerce Manager*)**, en coordinación con el equipo de analítica web.
-- **Prueba / información adicional obligatoria antes de aplicar en producción:** Ejecutar un **experimento piloto A/B controlado durante 4 a 8 semanas con tráfico reciente** (dividiendo aleatoriamente sesiones priorizadas por el modelo en grupo con incentivo vs. grupo control sin incentivo) e incorporar **ticket promedio (AOV), margen bruto y costo del incentivo** para medir el ingreso incremental neto (*uplift*) y recalibrar el modelo sobre los meses faltantes (enero y abril).
+| Hallazgo principal | Evidencia cuantitativa | Ubicación exacta (cuaderno y celda) |
+|---|---|---|
+| **1. Señal dominante en páginas con valor histórico (`PageValues > 0`)** | Conversión de **56,34 %** cuando `PageValues > 0` frente a **3,85 %** cuando `PageValues = 0` (×14,6 veces mayor), concentrando el **80,6 % de todas las compras** en apenas 22,1 % del tráfico. | `Cuaderno 1, celdas 7 y 10` (Gráfico 3); `Cuaderno 4, celda 8` |
+| **2. Estacionalidad y perfil de visitante** | Noviembre alcanza **25,35 %** de conversión vs. febrero **1,63 %** (media global 15,47 %); los visitantes nuevos (`New_Visitor`) convierten **24,91 %** frente a **13,93 %** en recurrentes. | `Cuaderno 1, celdas 7 y 9` (Gráfico 2) |
+| **3. Concentración predictiva en prueba reservada (`X_test`)** | El modelo elegido alcanza `Recall = [COMPLETAR]`, `F1 = [COMPLETAR]` y `Precisión = [COMPLETAR]` (`Lift = [COMPLETAR]x` respecto al azar), separando claramente 4 tramos de intención de compra (`< 0,30`, `0,30–0,60`, `0,60–0,85`, `≥ 0,85`). | `Cuaderno 4, celdas 4 y 6`; `Cuaderno 5, celdas 3 y 5`; `Cuaderno 6, celdas 3 y 4` |
+
+### 7.2 Decisión informada, responsable y validación previa requerida *(Cuaderno 6, celdas 4 y 5)*
+- **Decisión específica que informa el modelo:** Establecer una **política diferenciada de incentivos de conversión y *retargeting* por tramos de probabilidad** (*Cuaderno 6, celda 4; `fig13_politica_decision_tramos.png`*):
+  - *Tramo Baja (`< 0,30`):* no emitir cupones (evita desperdicio en sesiones de rebote).
+  - *Tramo Media (`0,30–0,60`):* activar recordatorios de bajo costo o *retargeting* liviano.
+  - *Tramo Alta (`0,60–0,85`, foco principal):* ofrecer incentivos focalizados (envío gratis, descuento acotado o asistencia en chat) para destrabar compras indecisas.
+  - *Tramo Muy Alta (`≥ 0,85`):* **evitar descuentos innecesarios** (anti-canibalización de margen) y priorizar un *checkout* sin fricción, dado que ya poseen alta probabilidad de comprar sin incentivo.
+- **Responsable de la decisión:** **Jefe de Marketing Digital y Conversión (*E-commerce Manager*)**, en coordinación con el equipo de analítica web (coherente con `1.3`).
+- **Prueba e información adicional obligatoria antes de aplicar:**
+  1. **Piloto A/B controlado (4 a 8 semanas con tráfico reciente):** dividir aleatoriamente sesiones del tramo objetivo (`0,30–0,85`) en grupo con incentivo guiado por el modelo vs. grupo control sin incentivo, dimensionando el tamaño muestral mínimo para detectar un *uplift* de +3 a +5 puntos porcentuales (*Cuaderno 6, celda 5*).
+  2. **Información financiera y cobertura temporal faltante:** incorporar **ticket promedio (AOV), margen bruto y costo del cupón** para comprobar que el ingreso incremental supera el costo promocional, y revalidar el modelo con datos recientes que incluyan **enero y abril** (ausentes en el dataset 2018) monitoreando deriva de datos (*data drift*).
 
 ---
 
