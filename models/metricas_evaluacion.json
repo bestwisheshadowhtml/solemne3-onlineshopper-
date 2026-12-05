@@ -1,0 +1,150 @@
+{
+  "semilla_grupo": 10,
+  "n_train": 6843,
+  "n_test": 2933,
+  "modelo_elegido": "Alternativo 1: Regresión Logística",
+  "tabla_comparativa_test": [
+    {
+      "Modelo": "Referencia: Dummy (mayoritaria)",
+      "Recall_clase_1": 0.0,
+      "F1_clase_1": 0.0,
+      "Precision_clase_1": 0.0,
+      "ROC_AUC": 0.5,
+      "PR_AUC": 0.1562,
+      "Accuracy_ref": 0.8438
+    },
+    {
+      "Modelo": "Línea Base: Árbol (max_depth=3)",
+      "Recall_clase_1": 0.8843,
+      "F1_clase_1": 0.625,
+      "Precision_clase_1": 0.4833,
+      "ROC_AUC": 0.9134,
+      "PR_AUC": 0.6547,
+      "Accuracy_ref": 0.8343
+    },
+    {
+      "Modelo": "Alternativo 1: Regresión Logística",
+      "Recall_clase_1": 0.7642,
+      "F1_clase_1": 0.6776,
+      "Precision_clase_1": 0.6087,
+      "ROC_AUC": 0.923,
+      "PR_AUC": 0.6873,
+      "Accuracy_ref": 0.8865
+    },
+    {
+      "Modelo": "Alternativo 2: Random Forest",
+      "Recall_clase_1": 0.8013,
+      "F1_clase_1": 0.6619,
+      "Precision_clase_1": 0.5637,
+      "ROC_AUC": 0.9298,
+      "PR_AUC": 0.7369,
+      "Accuracy_ref": 0.8721
+    }
+  ],
+  "reporte_por_clase_ganador": {
+    "Clase 0 (Sin compra)": {
+      "precision": 0.9541984732824428,
+      "recall": 0.9090909090909091,
+      "f1-score": 0.931098696461825,
+      "support": 2475.0
+    },
+    "Clase 1 (Compra)": {
+      "precision": 0.6086956521739131,
+      "recall": 0.7641921397379913,
+      "f1-score": 0.6776379477250726,
+      "support": 458.0
+    },
+    "accuracy": 0.8864643709512444,
+    "macro avg": {
+      "precision": 0.781447062728178,
+      "recall": 0.8366415244144502,
+      "f1-score": 0.8043683220934488,
+      "support": 2933.0
+    },
+    "weighted avg": {
+      "precision": 0.9002467882951578,
+      "recall": 0.8864643709512444,
+      "f1-score": 0.891519759223014,
+      "support": 2933.0
+    }
+  },
+  "matriz_confusion_ganador": [
+    [
+      2250,
+      225
+    ],
+    [
+      108,
+      350
+    ]
+  ],
+  "top_importancias": [
+    {
+      "Variable": "PageValues",
+      "Importancia_F1_media": 0.48128,
+      "Importancia_F1_std": 0.01204
+    },
+    {
+      "Variable": "Month",
+      "Importancia_F1_media": 0.00865,
+      "Importancia_F1_std": 0.0054
+    },
+    {
+      "Variable": "Administrative_Duration",
+      "Importancia_F1_media": 0.00319,
+      "Importancia_F1_std": 0.00141
+    },
+    {
+      "Variable": "ExitRates",
+      "Importancia_F1_media": 0.00316,
+      "Importancia_F1_std": 0.00144
+    },
+    {
+      "Variable": "BounceRates",
+      "Importancia_F1_media": 0.00269,
+      "Importancia_F1_std": 0.00178
+    },
+    {
+      "Variable": "Engagement_Ratio",
+      "Importancia_F1_media": 0.00252,
+      "Importancia_F1_std": 0.00161
+    },
+    {
+      "Variable": "TrafficType",
+      "Importancia_F1_media": 0.0025,
+      "Importancia_F1_std": 0.00287
+    },
+    {
+      "Variable": "VisitorType",
+      "Importancia_F1_media": 0.00249,
+      "Importancia_F1_std": 0.00168
+    },
+    {
+      "Variable": "Region",
+      "Importancia_F1_media": 0.0022,
+      "Importancia_F1_std": 0.0013
+    },
+    {
+      "Variable": "Avg_Time_Per_Product_Page",
+      "Importancia_F1_media": 0.00205,
+      "Importancia_F1_std": 0.00136
+    },
+    {
+      "Variable": "ProductRelated_Duration",
+      "Importancia_F1_media": 0.00193,
+      "Importancia_F1_std": 0.00148
+    },
+    {
+      "Variable": "SpecialDay",
+      "Importancia_F1_media": 0.00187,
+      "Importancia_F1_std": 0.00124
+    }
+  ],
+  "criterio_exito": {
+    "recall_umbral": 0.7,
+    "f1_umbral": 0.6,
+    "recall_obtenido": 0.7642,
+    "f1_obtenido": 0.6776,
+    "estado": "Sí"
+  }
+}

@@ -4,7 +4,7 @@
 > - **Límite estricto:** Máximo **5 páginas evaluables** (sin contar portada ni anexos). El contenido posterior a la pág. 5 **no se evalúa**.
 > - **Tipografía:** Calibri o Arial 11, márgenes de 2,5 cm e interlineado sencillo.
 > - **Meta de extensión para Ítems 1–3:** ~2,3 a 2,5 páginas (reservando ~2,5 páginas para Ítems 4–8).
-> - **Nota sobre cifras marcadas con `[COMPLETAR TRAS EJECUTAR CUADERNO 2]`:** Corresponden exclusivamente a valores que dependen de la ejecución en Python con la semilla oficial del grupo (`SEMILLA_GRUPO`), por lo que nunca deben inventarse; basta con ejecutar `notebooks/02_preparacion_datos.ipynb` y copiar los valores exactos de sus salidas.
+> - **Estado:** Todas las cifras están verificadas directamente de `notebooks/01_comprension_datos.ipynb` y `notebooks/02_preparacion_datos.ipynb` ejecutados con **`SEMILLA_GRUPO = 10`**.
 
 ---
 
@@ -128,15 +128,15 @@ Las 3 preguntas de la fase *Data Preparation* de CRISP-DM 1.0 y sus respuestas (
 
 | Paso | Qué se hizo | Por qué | Registros antes → después | Variables antes → después |
 |---|---|---|---|---|
-| 1 | Eliminación de duplicados exactos en la muestra del 80 % *(Celda 3)* | Evita fuga de información por filas idénticas compartidas entre entrenamiento y prueba (`4.6`). | 9.864 → `[COMPLETAR TRAS EJECUTAR CUADERNO 2]` | 18 → 18 |
-| 2 | Conversión de `Revenue` y `Weekend` a `0/1` y tipado nominal (`str`) de 6 categóricas *(Celda 3)* | Evita que códigos anónimos (`Region`, `Browser`, `OS`, `TrafficType`) se interpreten como números ordinales. | Sin cambio | 18 → 18 |
-| 3 | Ingeniería de características con IA: creación de 3 variables nuevas *(Celda 4)* | Resume profundidad de navegación, dedicación por producto y retención de sesión sin fuga. | Sin cambio | 18 → 21 *(20 predictoras + 1 objetivo)* |
-| 4 | División estratificada entrenamiento/prueba (`70/30`, `SEMILLA_GRUPO`) *(Celda 5)* | Aísla el conjunto de prueba antes de ajustar escalado, codificación y PCA (regla anti-fuga `4.6`). | `[COMPLETAR TRAS EJECUTAR CUADERNO 2]` | 20 predictoras |
-| 5 | `Pipeline` (`log1p` + `StandardScaler` en numéricas asimétricas; `OneHotEncoder(handle_unknown='ignore')` en categóricas) ajustado **solo en entrenamiento** *(Celda 6)* | Mitiga asimetría extrema sin perder atípicos válidos, estandariza escalas y codifica categorías nominales de forma segura para producción. | Solo train (sin pérdida de filas) | 20 → `[COMPLETAR TRAS EJECUTAR CUADERNO 2]` columnas transformadas |
+| 1 | Eliminación de **88 duplicados exactos** en la muestra del 80 % *(Celda 3)* | Evita fuga de información por filas idénticas compartidas entre entrenamiento y prueba (`4.6`). | 9.864 → **9.776** | 18 → 18 |
+| 2 | Conversión de `Revenue` y `Weekend` a `0/1` y tipado nominal (`str`) de 6 categóricas *(Celda 3)* | Evita que códigos anónimos (`Region`, `Browser`, `OS`, `TrafficType`) se interpreten como números ordinales. | 9.776 → 9.776 *(sin cambio)* | 18 → 18 |
+| 3 | Ingeniería de características con IA: creación de 3 variables nuevas *(Celda 4)* | Resume profundidad de navegación, dedicación por producto y retención de sesión sin fuga. | 9.776 → 9.776 *(sin cambio)* | 18 → **21** *(20 predictoras + 1 objetivo)* |
+| 4 | División estratificada entrenamiento/prueba (`70/30`, `SEMILLA_GRUPO = 10`) *(Celda 5)* | Aísla el conjunto de prueba antes de ajustar escalado, codificación y PCA (regla anti-fuga `4.6`). | 9.776 → **6.843 train / 2.933 test** *(0 duplicados entre particiones)* | 20 predictoras |
+| 5 | `Pipeline` (`log1p` + `StandardScaler` en numéricas asimétricas; `OneHotEncoder(handle_unknown='ignore')` en categóricas) ajustado **solo en entrenamiento** *(Celda 6)* | Mitiga asimetría extrema sin perder atípicos válidos, estandariza escalas y codifica categorías nominales de forma segura para producción. | 6.843 train / 2.933 test *(sin pérdida de filas)* | 20 → **76 columnas transformadas** |
 
 ### 3.3 Reducción de dimensionalidad con PCA *(Cuaderno 2, celda 7)*
 Se aplicó **PCA** exclusivamente sobre las **13 variables numéricas estandarizadas del conjunto de entrenamiento** (10 originales + 3 creadas con IA) para evitar fuga de información.
-- **Resultado:** Se requieren **`[COMPLETAR TRAS EJECUTAR CUADERNO 2]` componentes principales** para alcanzar al menos el **80 %** de varianza explicada acumulada (`[COMPLETAR %]` % acumulado; ver gráfico *Scree Plot* en *Cuaderno 2, celda 7*). *(De manera complementaria, sobre la matriz completa con One-Hot Encoding se requieren `[COMPLETAR]` componentes).*
+- **Resultado:** Se requieren **4 componentes principales** para alcanzar al menos el **80 %** de varianza explicada acumulada (**81,29 %** acumulado: `PC1 = 47,66 %`, `PC2 = 16,18 %`, `PC3 = 9,42 %`, `PC4 = 8,04 %`; ver gráfico *Scree Plot* en *Cuaderno 2, celda 7*). *(De manera complementaria, sobre la matriz completa de 76 columnas con One-Hot Encoding se requieren **9 componentes** para alcanzar **81,07 %**).*
 - **Decisión y justificación:** **No se utilizará PCA en el modelado final.** Aunque PCA comprime la colinealidad entre conteos y duraciones de páginas, transforma las variables en combinaciones lineales poco interpretables para el Jefe de Marketing Digital y dificulta explicar qué señales concretas explican la intención de compra en el dashboard (`9.2` y `9.6`). Dado que el espacio numérico es compacto (13 variables), mantener las variables originales con regularización o modelos de árboles preserva la interpretabilidad sin comprometer el rendimiento computacional.
 
 ### 3.4 Ingeniería de características con IA *(Cuaderno 2, celdas 4 y 8)*
@@ -145,19 +145,19 @@ Con apoyo de IA (consulta documentada en el **Anexo B**), se diseñaron **3 vari
 2. `Avg_Time_Per_Product_Page = ProductRelated_Duration / (ProductRelated + 1)`: estima el tiempo medio invertido en cada página de producto, diferenciando navegación superficial de evaluación real de compra.
 3. `Engagement_Ratio = (1 - BounceRates) * (1 - ExitRates)`: índice compuesto de retención `[0, 1]` que penaliza sesiones con alto rebote o salida temprana.
 
-- **Evaluación de su aporte *(Cuaderno 2, celda 8 — Validación Cruzada Estratificada k=5 solo sobre entrenamiento)*:**
+- **Evaluación de su aporte *(Cuaderno 2, celda 8 — Validación Cruzada Estratificada k=5 solo sobre entrenamiento, `SEMILLA_GRUPO = 10`)*:**
 
-| Configuración | Recall CV (media) | F1-score CV (media) | ROC-AUC CV (media) |
+| Configuración | Recall CV (media ± std) | F1-score CV (media ± std) | ROC-AUC CV (media) |
 |---|---:|---:|---:|
-| Regresión Logística — Sin 3 vars IA | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| Regresión Logística — Con 3 vars IA | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| Random Forest — Sin 3 vars IA | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
-| Random Forest — Con 3 vars IA | `[COMPLETAR]` | `[COMPLETAR]` | `[COMPLETAR]` |
+| Regresión Logística — Sin 3 vars IA | 0,7940 ± 0,0075 | 0,6313 ± 0,0067 | 0,9122 |
+| **Regresión Logística — Con 3 vars IA** | **0,8090 ± 0,0130** | **0,6375 ± 0,0136** | **0,9142** |
+| Random Forest — Sin 3 vars IA | 0,8099 ± 0,0136 | 0,6441 ± 0,0197 | 0,9158 |
+| **Random Forest — Con 3 vars IA** | **0,8053 ± 0,0115** | **0,6512 ± 0,0147** | **0,9117** |
 
-- **Importancia de variables *(Cuaderno 2, celda 8)*:** Reportar aquí las posiciones e importancias exactas de `Engagement_Ratio`, `Avg_Time_Per_Product_Page` y `Total_Pages` tras ejecutar la Celda 8, indicando claramente si mejoran, mantienen o aportan señal complementaria al modelo.
+- **Importancia de variables *(Cuaderno 2, celda 8)*:** Las 3 variables creadas con IA se ubican entre las **7 más importantes de 76 columnas** en Random Forest: **`Engagement_Ratio`** (#3, importancia = `0,0664`), **`Avg_Time_Per_Product_Page`** (#6, `0,0413`) y **`Total_Pages`** (#7, `0,0378`). Además, mejoran el F1-score en validación cruzada en ambos modelos (`+0,0062` en Regresión Logística y `+0,0071` en Random Forest) y elevan el Recall de Regresión Logística en `+0,0150`, confirmando un aporte real.
 
 ### 3.5 Decisiones críticas de preparación y su justificación *(Cuaderno 2, celdas 3 y 9)*
-1. **Conservar valores atípicos detectados por IQR y aplicar transformación `log1p` + `StandardScaler` en lugar de eliminarlos:** Debido a que el 77,9 % de los registros posee `PageValues = 0`, el criterio `1,5 × IQR` marca como "atípicos" al 100 % de las sesiones con `PageValues > 0`. Como demuestra *Cuaderno 2, celda 9*, eliminar dichos registros suprimiría alrededor del **80 % de todas las compras**, destruyendo la señal predictiva real del negocio; por ello se conservan y se suaviza su cola derecha mediante `log1p`.
+1. **Conservar valores atípicos detectados por IQR y aplicar transformación `log1p` + `StandardScaler` en lugar de eliminarlos:** Debido a que el 77,9 % de los registros posee `PageValues = 0`, el criterio `1,5 × IQR` marca como "atípicos" al 100 % de las sesiones con `PageValues > 0`. Como demuestra *Cuaderno 2, celda 9*, en el conjunto de entrenamiento esos 1.506 registros (22,01 %) concentran **844 de las 1.068 compras reales (`79,03 %` de todas las compras)**; eliminarlos destruiría la señal predictiva principal, por lo que se conservan suavizando su cola derecha mediante `log1p`.
 2. **Eliminar duplicados exactos antes de la partición entrenamiento/prueba y codificar IDs enteros como variables nominales:** Eliminar duplicados antes del *split* 70/30 reduce ligeramente la clase mayoritaria (`Revenue = False`), pero garantiza que no existan registros idénticos repetidos entre entrenamiento y prueba (`0` coincidencias, *Cuaderno 2, celda 5*), evitando sobreestimar métricas por fuga de datos. Asimismo, aplicar One-Hot Encoding sobre `Region`, `Browser`, `OperatingSystems` y `TrafficType` evita que algoritmos lineales impongan relaciones numéricas ficticias (p. ej., asumir que `Region = 8` es el doble de `Region = 4`).
 
 ### 3.6 Registro de cambios en la pregunta analítica o el criterio de éxito *(Cuaderno 2, celda 10)*
