@@ -1,0 +1,20 @@
+# Entornos virtuales y Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datos temporales grandes (se conserva el CSV original de 1 MB para reproducibilidad)
+data/preparados/
+data/*.zip
+
+# IDE y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
