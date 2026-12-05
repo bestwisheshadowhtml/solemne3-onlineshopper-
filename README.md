@@ -13,7 +13,7 @@ Proyecto grupal (**Grupo 10**, semilla oficial `SEMILLA_GRUPO = 10`) para la asi
 | **5. Evaluación técnica (`5.1–5.3`)** | ✅ Ejecutado (`SEMILLA_GRUPO = 10`) | `notebooks/04_evaluacion_tecnica.ipynb`, `docs/borrador_informe_item_5.md` |
 | **6. Evaluación del problema (`6.1–6.2`)** | ✅ Ejecutado (`SEMILLA_GRUPO = 10`) | `notebooks/05_evaluacion_problema.ipynb`, `docs/borrador_informe_items_6_a_8.md` |
 | **7. Propuesta de aplicación (`7.1–7.2`)** | ✅ Ejecutado (`SEMILLA_GRUPO = 10`) | `notebooks/06_propuesta_aplicacion.ipynb`, `docs/borrador_informe_items_6_a_8.md` |
-| **8. Revisión crítica con IA (`8.1–8.3`)** | ✅ Completo (`SEMILLA_GRUPO = 10`) | `docs/borrador_informe_items_6_a_8.md`, `docs/anexos_crisp_dm.md` |
+| **8. Revisión crítica con IA (`8.1–8.3`)** | ✅ Ejecutado (`SEMILLA_GRUPO = 10`) | `notebooks/07_revision_critica_ia.ipynb`, `docs/borrador_informe_items_6_a_8.md`, `docs/anexos_crisp_dm.md` |
 | **9. Dashboard Interactivo y Despliegue (`9.1–9.6`)** | Próximo paso | `app/app.py` *(Streamlit + Plotly en Streamlit Community Cloud)* |
 
 ## Resumen de resultados oficiales (Grupo 10, conjunto de prueba reservado `n = 2.933`)
@@ -42,7 +42,8 @@ solemne3-onlineshopper-/
 │   ├── 03_modelado.ipynb                  # Cuaderno 3: línea base, alternativos (GridSearch) y fuga 4.6
 │   ├── 04_evaluacion_tecnica.ipynb        # Cuaderno 4: prueba reservada, matriz confusión, ROC/PR y ganador
 │   ├── 05_evaluacion_problema.ipynb       # Cuaderno 5: contraste 1.5, perfiles VP/FP/FN, tramos prob. y límites 6.2
-│   └── 06_propuesta_aplicacion.ipynb      # Cuaderno 6: hallazgos 7.1, matriz de decisión por tramos y piloto A/B 7.2
+│   ├── 06_propuesta_aplicacion.ipynb      # Cuaderno 6: hallazgos 7.1, matriz de decisión por tramos y piloto A/B 7.2
+│   └── 07_revision_critica_ia.ipynb       # Cuaderno 7: revisión crítica IA (8.1–8.3) y evidencia antes/después
 └── docs/
     ├── borrador_informe_items_1_a_3.md    # Texto completo verificado (Ítems 1–3)
     ├── borrador_informe_item_4.md         # Texto completo verificado (Ítem 4)
@@ -50,7 +51,7 @@ solemne3-onlineshopper-/
     ├── borrador_informe_items_6_a_8.md    # Texto completo verificado (Ítems 6, 7 y 8)
     ├── anexos_crisp_dm.md                 # Preguntas CRISP-DM (1.1–4.1), revisión IA (8.1–8.2) y contribuciones
     ├── guia_trabajo_equipo_github.md      # Guía de colaboración GitHub + Colab/VS Code
-    └── figuras/                           # 13 figuras PNG exportadas por los cuadernos
+    └── figuras/                           # 14 figuras PNG exportadas por los cuadernos
 ```
 
 ---
@@ -63,6 +64,7 @@ solemne3-onlineshopper-/
 - **Cuaderno 4 (Ítem 5 — Evaluación técnica):** https://colab.research.google.com/github/bestwisheshadowhtml/solemne3-onlineshopper-/blob/main/notebooks/04_evaluacion_tecnica.ipynb
 - **Cuaderno 5 (Ítem 6 — Evaluación del problema y límites):** https://colab.research.google.com/github/bestwisheshadowhtml/solemne3-onlineshopper-/blob/main/notebooks/05_evaluacion_problema.ipynb
 - **Cuaderno 6 (Ítem 7 — Propuesta de aplicación y piloto A/B):** https://colab.research.google.com/github/bestwisheshadowhtml/solemne3-onlineshopper-/blob/main/notebooks/06_propuesta_aplicacion.ipynb
+- **Cuaderno 7 (Ítem 8 — Revisión crítica con IA y contraste con datos):** https://colab.research.google.com/github/bestwisheshadowhtml/solemne3-onlineshopper-/blob/main/notebooks/07_revision_critica_ia.ipynb
 
 ---
 
