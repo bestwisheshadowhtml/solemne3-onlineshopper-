@@ -54,11 +54,19 @@
 
 ---
 
-### Requisito 4.1 — Fase *Modeling* (Plantilla para Semana 2)
+### Requisito 4.1 — Fase *Modeling* (3 preguntas, máx. 3 líneas por respuesta)
 
-1. **Tarea CRISP-DM 1.0:** *Select Modeling Techniques* — `[Completar en Fase 4]`
-2. **Tarea CRISP-DM 1.0:** *Generate Test Design* — `[Completar en Fase 4]`
-3. **Tarea CRISP-DM 1.0:** *Build / Assess Model* — `[Completar en Fase 4]`
+1. **Tarea CRISP-DM 1.0:** *Select Modeling Techniques* (Seleccionar técnicas de modelado)  
+   **Pregunta:** *¿Qué algoritmos de clasificación son adecuados para datos tabulares mixtos con desbalanceo de clases y necesidad de interpretabilidad?*  
+   **Respuesta:** Se contrasta una línea base simple (`DecisionTreeClassifier` de profundidad 3) frente a dos modelos alternativos complementarios: `LogisticRegression` (lineal regularizada e interpretable) y `RandomForestClassifier` (ensamble no lineal robusto a interacciones), todos ajustados con pesos balanceados por clase.
+
+2. **Tarea CRISP-DM 1.0:** *Generate Test Design* (Generar diseño de prueba)  
+   **Pregunta:** *¿Cómo se valida el desempeño de los modelos garantizando reproducibilidad y ausencia de fuga de información?*  
+   **Respuesta:** Se utiliza una partición estratificada `70/30` (`SEMILLA_GRUPO`) manteniendo intacto el 30 % de prueba, mientras el ajuste de hiperparámetros se realiza exclusivamente sobre el 70 % de entrenamiento mediante validación cruzada estratificada (`k = 5`) y `Pipeline` para encapsular todo el preprocesamiento.
+
+3. **Tarea CRISP-DM 1.0:** *Build Model* (Construir el modelo)  
+   **Pregunta:** *¿Qué hiperparámetros críticos deben explorarse para equilibrar la detección de compradores (Recall) y el control de falsas alarmas (F1-score)?*  
+   **Respuesta:** Se exploran mediante `GridSearchCV` la regularización `C` y pesos de clase en Regresión Logística, y `n_estimators`, `max_depth`, `min_samples_leaf` y `class_weight` en Random Forest, optimizando el F1-score de la clase positiva sin sobreajustar el conjunto de entrenamiento.
 
 ---
 
