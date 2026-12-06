@@ -40,32 +40,6 @@ jupyter notebook notebooks/
 
 ---
 
-## Estructura del repositorio
-
-```text
-solemne3-onlineshopper-/
-├── app/
-│   └── app.py                             # Dashboard interactivo en Python (Streamlit + Plotly)
-├── config.py                              # Configuración centralizada (SEMILLA_GRUPO = 10)
-├── requirements.txt                       # Dependencias de Python
-├── README.md                              # Instrucciones de ejecución local
-├── data/
-│   └── online_shoppers_intention.csv      # Dataset original UCI (#468, 12.330 x 18)
-├── models/
-│   ├── modelo_ganador.joblib              # Pipeline final entrenado (Regresión Logística)
-│   └── metricas_evaluacion.json           # Métricas verificadas sobre prueba reservada (X_test)
-└── notebooks/
-    ├── 01_comprension_datos.ipynb         # Comprensión de los datos y muestra estratificada 80 %
-    ├── 02_preparacion_datos.ipynb         # Limpieza, PCA, ingeniería de características con IA y Pipeline
-    ├── 03_modelado.ipynb                  # Línea base, modelos alternativos (GridSearchCV) y revisión de fuga
-    ├── 04_evaluacion_tecnica.ipynb        # Evaluación en prueba reservada, matriz de confusión y curvas ROC/PR
-    ├── 05_evaluacion_problema.ipynb       # Contraste con criterio de éxito, perfiles y limitaciones
-    ├── 06_propuesta_aplicacion.ipynb      # Hallazgos localizados, política por tramos y diseño de piloto A/B
-    └── 07_revision_critica_ia.ipynb       # Registro de consulta a IA y contraste cuantitativo con datos
-```
-
----
-
 ## Ejecución rápida de los Cuadernos en Google Colab (1 clic)
 
 - **Cuaderno 1 — Comprensión de los datos:** https://colab.research.google.com/github/bestwisheshadowhtml/solemne3-onlineshopper-/blob/main/notebooks/01_comprension_datos.ipynb
